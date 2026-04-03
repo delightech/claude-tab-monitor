@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0c0c18;
+      --bg-card: #141425;
+      --bg-hover: #1a1a35;
+      --border: rgba(255, 255, 255, 0.06);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-dim: #475569;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+    }
+
+    body {
+      width: 380px;
+      max-height: 520px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Noto Sans JP', 'IBM Plex Mono', sans-serif;
+      overflow-y: auto;
+    }
+
+    body::-webkit-scrollbar { width: 4px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    /* ── Header ── */
+    .header {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--bg-primary);
+      z-index: 10;
+    }
+
+    .header-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .stat-dot.streaming { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .stat-dot.idle { background: var(--yellow); }
+    .stat-dot.stale { background: var(--red); }
+
+    /* ── Tab list ── */
+    .tab-list {
+      padding: 8px;
+    }
+
+    .tab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-card:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .tab-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+    }
+
+    .tab-card.status-streaming::before { background: var(--green); }
+    .tab-card.status-user_typing::before { background: var(--blue); }
+    .tab-card.status-idle::before { background: var(--yellow); }
+    .tab-card.status-stale::before { background: var(--red); }
+    .tab-card.status-unknown::before { background: var(--text-dim); }
+
+    .tab-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tab-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tab-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: 'IBM Plex Mono', monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .badge-streaming {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      animation: pulse-badge 2s infinite;
+    }
+
+    .badge-user_typing {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--blue);
+    }
+
+    .badge-idle {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--yellow);
+    }
+
+    .badge-stale {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      animation: blink 1.2s infinite;
+    }
+
+    .badge-unknown {
+      background: rgba(71, 85, 105, 0.2);
+      color: var(--text-dim);
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .tab-preview {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tab-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--text-dim);
+    }
+
+    .stream-timer {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .idle-timer {
+      color: var(--yellow);
+    }
+
+    .idle-timer.alert {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-dim);
+    }
+
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-dim);
+      font-family: 'IBM Plex Mono', monospace;
+      text-align: center;
+      position: sticky;
+      bottom: 0;
+      background: var(--bg-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-title">⚡ Claude Monitor</div>
+    <div class="header-stats" id="stats"></div>
+  </div>
+  <div class="tab-list" id="tabList"></div>
+  <div class="footer" id="footer">更新中...</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

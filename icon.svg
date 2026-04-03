@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a35"/>
+      <stop offset="100%" style="stop-color:#0c0c18"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="128" height="128" rx="24" ry="24" fill="url(#bg)"/>
+  <!-- Border glow -->
+  <rect width="124" height="124" x="2" y="2" rx="22" ry="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  <!-- Lightning bolt -->
+  <path d="M72 18L44 68h20L52 110l36-54H68L80 18z" fill="url(#bolt)"/>
+  <!-- Subtle glow behind bolt -->
+  <path d="M72 18L44 68h20L52 110l36-54H68L80 18z" fill="url(#bolt)" opacity="0.3" filter="blur(4px)" transform="translate(0,2)"/>
+</svg>
